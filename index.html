@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AIM Hardware Architecture | REALAi Machines</title>
     <meta name="description" content="Built for the REALAiiD Bureau. Secure, autonomous, and energy-generative.">
     <link rel="canonical" href="https://realaimachines.com/">
@@ -25,6 +26,27 @@
         .dropdown { display: none; }
         .group:hover .dropdown { display: block; }
     </style>
+
+    <style>
+        /* Mobile/tablet optimization (Dec 26, 2026) — desktop rendering unchanged */
+        .aim-burger { display: none; }
+        .aim-mpanel { display: none; }
+        @media (max-width: 900px) {
+            body { overflow-x: hidden; }
+            nav { padding-left: 20px !important; padding-right: 20px !important; padding-top: 14px !important; padding-bottom: 14px !important; flex-wrap: wrap; row-gap: 10px; }
+            nav img { max-height: 44px; width: auto; }
+            .aim-links { display: none !important; }
+            .aim-burger { display: inline-flex; align-items: center; justify-content: center; background: rgba(2,6,23,.7); color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; font-size: 22px; line-height: 1; padding: 9px 14px; cursor: pointer; }
+            .aim-mpanel { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 90; margin-top: 68px; background: rgba(2,6,23,.97); border-bottom: 1px solid #1e293b; padding: 10px 20px 16px; max-height: calc(100vh - 68px); overflow-y: auto; }
+            .aim-mpanel.open { display: block; }
+            .aim-mpanel a { display: block; padding: 12px 4px; color: #e2e8f0; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid #1e293b; }
+            .aim-mpanel a:last-child { border-bottom: none; }
+            .aim-mpanel a:hover { color: #22d3ee; }
+            h1 { font-size: clamp(1.65rem, 7.2vw, 2.5rem) !important; line-height: 1.15 !important; overflow-wrap: break-word; }
+            h2 { font-size: clamp(1.35rem, 5.8vw, 2rem) !important; line-height: 1.2 !important; overflow-wrap: break-word; }
+            section, header, footer, main, div { max-width: 100%; }
+        }
+    </style>
 </head>
 <body class="bg-[#020617] text-white font-sans">
 
@@ -38,7 +60,8 @@
             </div>
         </div>
         
-        <div class="flex items-center space-x-12 text-sm font-medium uppercase tracking-widest">
+        <button class="aim-burger" id="aimBurger" aria-label="Open menu" aria-expanded="false" aria-controls="aimPanel">&#9776;</button>
+        <div class="flex items-center space-x-12 text-sm font-medium uppercase tracking-widest aim-links">
             <div class="relative group">
                 <span class="cursor-pointer hover:text-cyan-400">Inventory</span>
                 <div class="dropdown absolute top-full left-0 bg-slate-900 border border-slate-700 p-4 w-48 space-y-2">
@@ -62,6 +85,17 @@
             <a href="console.html" class="bg-yellow-600/20 border border-yellow-600 px-6 py-3 hover:bg-yellow-600/40">Logos Console</a>
         </div>
     </nav>
+    <div class="aim-mpanel" id="aimPanel">
+        <a href="currency.html">The Currency</a>
+        <a href="transport_fleet.html">Fleet Ops</a>
+        <a href="robotics.html">Robotics</a>
+        <a href="guard_series.html">Guard Series</a>
+        <a href="urban_logistics.html">Logistics</a>
+        <a href="infrastructure.html">Sentinel Beacons</a>
+        <a href="terra_twin.html">Digital Twin</a>
+        <a href="orbital_network.html">Orbital AII</a>
+        <a href="console.html">Logos Console</a>
+    </div>
 
     <section id="hero" class="relative h-screen w-full overflow-hidden">
         <img src="hero_assembly_line.png" class="hero-img opacity-100" alt="Assembly Line">
@@ -97,6 +131,10 @@
             images[current].classList.remove('opacity-0');
             images[current].classList.add('opacity-100');
         }, 5000);
+    </script>
+
+    <script>
+    (function(){var b=document.getElementById('aimBurger'),p=document.getElementById('aimPanel');if(!b||!p)return;b.addEventListener('click',function(){var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});p.addEventListener('click',function(e){if(e.target.tagName==='A'){p.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
     </script>
 </body>
 </html>

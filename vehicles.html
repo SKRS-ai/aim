@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SOVEREIGN FLEET | REALAi Machines</title>
     <meta name="description" content="Flagship 3-row autonomous SUV. Bio-Sign™ enabled executive transport.">
     <link rel="canonical" href="https://realaimachines.com/vehicles.html">
@@ -17,18 +18,47 @@
     <style>
         .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); }
     </style>
+
+    <style>
+        /* Mobile/tablet optimization (Dec 26, 2026) — desktop rendering unchanged */
+        .aim-burger { display: none; }
+        .aim-mpanel { display: none; }
+        @media (max-width: 900px) {
+            body { overflow-x: hidden; }
+            nav { padding-left: 20px !important; padding-right: 20px !important; padding-top: 14px !important; padding-bottom: 14px !important; flex-wrap: wrap; row-gap: 10px; }
+            nav img { max-height: 44px; width: auto; }
+            .aim-links { display: none !important; }
+            .aim-burger { display: inline-flex; align-items: center; justify-content: center; background: rgba(2,6,23,.7); color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; font-size: 22px; line-height: 1; padding: 9px 14px; cursor: pointer; }
+            .aim-mpanel { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 90; margin-top: 68px; background: rgba(2,6,23,.97); border-bottom: 1px solid #1e293b; padding: 10px 20px 16px; max-height: calc(100vh - 68px); overflow-y: auto; }
+            .aim-mpanel.open { display: block; }
+            .aim-mpanel a { display: block; padding: 12px 4px; color: #e2e8f0; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid #1e293b; }
+            .aim-mpanel a:last-child { border-bottom: none; }
+            .aim-mpanel a:hover { color: #22d3ee; }
+            h1 { font-size: clamp(1.65rem, 7.2vw, 2.5rem) !important; line-height: 1.15 !important; overflow-wrap: break-word; }
+            h2 { font-size: clamp(1.35rem, 5.8vw, 2rem) !important; line-height: 1.2 !important; overflow-wrap: break-word; }
+            section, header, footer, main, div { max-width: 100%; }
+        }
+    </style>
 </head>
 <body class="bg-[#020617] text-slate-200 font-sans">
 
     <nav class="glass sticky top-0 z-50 px-12 py-6 flex justify-between items-center border-b border-slate-800">
         <div class="font-bold text-lg tracking-[0.2em]"><a href="index.html">AIM MOTORS</a></div>
-        <div class="space-x-8 text-[10px] uppercase tracking-widest font-bold">
+        <button class="aim-burger" id="aimBurger" aria-label="Open menu" aria-expanded="false" aria-controls="aimPanel">&#9776;</button>
+        <div class="space-x-8 text-[10px] uppercase tracking-widest font-bold aim-links">
             <a href="vehicles.html" class="text-cyan-400 border-b border-cyan-400">Vehicles</a>
             <a href="robotics.html" class="hover:text-cyan-400">Robotics</a>
             <a href="infrastructure.html" class="hover:text-cyan-400">Infrastructure</a>
             <a href="grants.html" class="bg-yellow-600/20 px-4 py-2 border border-yellow-600 text-yellow-500">Grant Portal</a>
         </div>
     </nav>
+    <div class="aim-mpanel" id="aimPanel">
+        <a href="index.html">AIM MOTORS</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="robotics.html">Robotics</a>
+        <a href="infrastructure.html">Infrastructure</a>
+        <a href="grants.html">Grant Portal</a>
+    </div>
 
     <header class="py-20 text-center">
         <h1 class="text-5xl font-black mb-4">SOVEREIGN FLEET</h1>
@@ -79,5 +109,9 @@
         &copy; 2026 Solomon Kin LLC. All Rights Reserved.
     </footer>
 
+
+    <script>
+    (function(){var b=document.getElementById('aimBurger'),p=document.getElementById('aimPanel');if(!b||!p)return;b.addEventListener('click',function(){var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});p.addEventListener('click',function(e){if(e.target.tagName==='A'){p.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+    </script>
 </body>
 </html>

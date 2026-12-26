@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full bg-[#020617]">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LOGOS CONSOLE | REALAi Machines</title>
     <meta name="description" content="LOGOS CONSOLE | REALAi Machines LOGOS CONSOLE Institutional Access Only Agent ID Biometric Hash / Key Initialize Access System: REALAiiD Sovereign Mesh…">
     <link rel="canonical" href="https://realaimachines.com/console.html">
@@ -28,6 +29,27 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .glass { background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(20px); }
+    </style>
+
+    <style>
+        /* Mobile/tablet optimization (Dec 26, 2026) — desktop rendering unchanged */
+        .aim-burger { display: none; }
+        .aim-mpanel { display: none; }
+        @media (max-width: 900px) {
+            body { overflow-x: hidden; }
+            nav { padding-left: 20px !important; padding-right: 20px !important; padding-top: 14px !important; padding-bottom: 14px !important; flex-wrap: wrap; row-gap: 10px; }
+            nav img { max-height: 44px; width: auto; }
+            .aim-links { display: none !important; }
+            .aim-burger { display: inline-flex; align-items: center; justify-content: center; background: rgba(2,6,23,.7); color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; font-size: 22px; line-height: 1; padding: 9px 14px; cursor: pointer; }
+            .aim-mpanel { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 90; margin-top: 68px; background: rgba(2,6,23,.97); border-bottom: 1px solid #1e293b; padding: 10px 20px 16px; max-height: calc(100vh - 68px); overflow-y: auto; }
+            .aim-mpanel.open { display: block; }
+            .aim-mpanel a { display: block; padding: 12px 4px; color: #e2e8f0; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid #1e293b; }
+            .aim-mpanel a:last-child { border-bottom: none; }
+            .aim-mpanel a:hover { color: #22d3ee; }
+            h1 { font-size: clamp(1.65rem, 7.2vw, 2.5rem) !important; line-height: 1.15 !important; overflow-wrap: break-word; }
+            h2 { font-size: clamp(1.35rem, 5.8vw, 2rem) !important; line-height: 1.2 !important; overflow-wrap: break-word; }
+            section, header, footer, main, div { max-width: 100%; }
+        }
     </style>
 </head>
 <body class="h-full text-slate-300 font-mono">
